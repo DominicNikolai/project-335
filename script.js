@@ -127,7 +127,7 @@ void main() {
     gl_Position = projectionMatrix * modelViewMatrix * vec4( newposition, 1.0 );
 }`;
 
-const ocean = 'https://assets.codepen.io/1366040/ocean.jpg';
+const ocean = 'assets/ocean.jpg';
 
 class Sketch {
   constructor(options) {

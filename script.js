@@ -1,4 +1,4 @@
-import { OrbitControls } from "https://unpkg.com/three@0.112/examples/jsm/controls/OrbitControls.js";
+import { OrbitControls } from 'https://unpkg.com/three@0.112/examples/jsm/controls/OrbitControls.js';
 
 const fragment = `varying float vNoise;
 varying vec2 vUv;
@@ -127,8 +127,7 @@ void main() {
     gl_Position = projectionMatrix * modelViewMatrix * vec4( newposition, 1.0 );
 }`;
 
-const ocean = "https://assets.codepen.io/1366040/ocean.jpg";
-
+const ocean = 'https://assets.codepen.io/1366040/ocean.jpg';
 
 class Sketch {
   constructor(options) {
@@ -139,15 +138,20 @@ class Sketch {
     this.width = this.container.offsetWidth;
     this.height = this.container.offsetHeight;
 
-    this.camera = new THREE.PerspectiveCamera(70, this.width / this.height, 100, 2000);
+    this.camera = new THREE.PerspectiveCamera(
+      70,
+      this.width / this.height,
+      100,
+      2000
+    );
     this.camera.position.z = 600;
 
     this.camera.fov = 2 * Math.atan(this.height / 2 / 600) * (180 / Math.PI);
 
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
-      alpha: true });
-
+      alpha: true
+    });
 
     this.container.appendChild(this.renderer.domElement);
 
@@ -156,14 +160,18 @@ class Sketch {
     this.images = [...document.querySelectorAll('img')];
 
     const fontPlayfair = new Promise(resolve => {
-      new FontFaceObserver("Playfair Display").load().then(() => {
+      new FontFaceObserver('Playfair Display').load().then(() => {
         resolve();
       });
     });
 
     // Preload images
     const preloadImages = new Promise((resolve, reject) => {
-      imagesLoaded(document.querySelectorAll("img"), { background: true }, resolve);
+      imagesLoaded(
+        document.querySelectorAll('img'),
+        { background: true },
+        resolve
+      );
     });
 
     let allDone = [fontPlayfair, preloadImages];
@@ -172,9 +180,7 @@ class Sketch {
     this.raycaster = new THREE.Raycaster();
     this.mouse = new THREE.Vector2();
 
-
-
-    window.addEventListener("load", event => {
+    window.addEventListener('load', event => {
       Promise.all(allDone).then(() => {
         this.scroll = new Scroll();
         this.addImages();
@@ -191,30 +197,28 @@ class Sketch {
         });
       });
     });
-
-
   }
   mouseMovement() {
+    window.addEventListener(
+      'mousemove',
+      event => {
+        this.mouse.x = (event.clientX / this.width) * 2 - 1;
+        this.mouse.y = -(event.clientY / this.height) * 2 + 1;
 
+        // update the picking ray with the camera and mouse position
+        this.raycaster.setFromCamera(this.mouse, this.camera);
 
-    window.addEventListener('mousemove', event => {
-      this.mouse.x = event.clientX / this.width * 2 - 1;
-      this.mouse.y = -(event.clientY / this.height) * 2 + 1;
+        // calculate objects intersecting the picking ray
+        const intersects = this.raycaster.intersectObjects(this.scene.children);
 
-      // update the picking ray with the camera and mouse position
-      this.raycaster.setFromCamera(this.mouse, this.camera);
-
-      // calculate objects intersecting the picking ray
-      const intersects = this.raycaster.intersectObjects(this.scene.children);
-
-      if (intersects.length > 0) {
-        // console.log(intersects[0]);
-        let obj = intersects[0].object;
-        obj.material.uniforms.hover.value = intersects[0].uv;
-      }
-
-
-    }, false);
+        if (intersects.length > 0) {
+          // console.log(intersects[0]);
+          let obj = intersects[0].object;
+          obj.material.uniforms.hover.value = intersects[0].uv;
+        }
+      },
+      false
+    );
   }
 
   setupResize() {
@@ -236,19 +240,25 @@ class Sketch {
         uImage: { value: 0 },
         hover: { value: new THREE.Vector2(0.5, 0.5) },
         hoverState: { value: 0 },
-        oceanTexture: { value: new THREE.TextureLoader().load(ocean) } },
+        oceanTexture: { value: new THREE.TextureLoader().load(ocean) }
+      },
 
       side: THREE.DoubleSide,
       fragmentShader: fragment,
-      vertexShader: vertex });
-
+      vertexShader: vertex
+    });
 
     this.materials = [];
 
     this.imageStore = this.images.map(img => {
       let bounds = img.getBoundingClientRect();
 
-      let geometry = new THREE.PlaneBufferGeometry(bounds.width, bounds.height, 10, 10);
+      let geometry = new THREE.PlaneBufferGeometry(
+        bounds.width,
+        bounds.height,
+        10,
+        10
+      );
       let texture = new THREE.Texture(img);
       texture.needsUpdate = true;
 
@@ -257,14 +267,14 @@ class Sketch {
       img.addEventListener('mouseenter', () => {
         gsap.to(material.uniforms.hoverState, {
           duration: 1,
-          value: 1 });
-
+          value: 1
+        });
       });
       img.addEventListener('mouseout', () => {
         gsap.to(material.uniforms.hoverState, {
           duration: 1,
-          value: 0 });
-
+          value: 0
+        });
       });
 
       this.materials.push(material);
@@ -275,24 +285,23 @@ class Sketch {
 
       this.scene.add(mesh);
 
-
       return {
         img: img,
         mesh: mesh,
         top: bounds.top,
         left: bounds.left,
         width: bounds.width,
-        height: bounds.height };
-
+        height: bounds.height
+      };
     });
 
     console.log(this.imageStore);
-
   }
 
   setPosition() {
     this.imageStore.forEach(o => {
-      o.mesh.position.y = this.currentScroll - o.top + this.height / 2 - o.height / 2;
+      o.mesh.position.y =
+        this.currentScroll - o.top + this.height / 2 - o.height / 2;
       o.mesh.position.x = o.left - this.width / 2 + o.width / 2;
     });
   }
@@ -304,13 +313,14 @@ class Sketch {
     this.material = new THREE.ShaderMaterial({
       uniforms: {
         time: { value: 0 },
-        oceanTexture: { value: new THREE.TextureLoader().load(ocean) } },
+        oceanTexture: { value: new THREE.TextureLoader().load(ocean) }
+      },
 
       side: THREE.DoubleSide,
       fragmentShader: fragment,
       vertexShader: vertex,
-      wireframe: true });
-
+      wireframe: true
+    });
 
     this.mesh = new THREE.Mesh(this.geometry, this.material);
     this.scene.add(this.mesh);
@@ -323,7 +333,6 @@ class Sketch {
     this.currentScroll = this.scroll.scrollToRender;
     this.setPosition();
 
-
     // this.material.uniforms.time.value = this.time;
 
     this.materials.forEach(m => {
@@ -332,21 +341,21 @@ class Sketch {
 
     this.renderer.render(this.scene, this.camera);
     window.requestAnimationFrame(this.render.bind(this));
-  }}
-
+  }
+}
 
 new Sketch({
-  dom: document.getElementById('threecontainer') });
-
+  dom: document.getElementById('threecontainer')
+});
 
 const lerp = (a, b, n) => (1 - n) * a + n * b;
 
 class Scroll {
   constructor() {
-    this.DOM = { main: document.querySelector("main") };
+    this.DOM = { main: document.querySelector('main') };
     // the scrollable element
     // we translate this element when scrolling (y-axis)
-    this.DOM.scrollable = this.DOM.main.querySelector("div[data-scroll]");
+    this.DOM.scrollable = this.DOM.main.querySelector('div[data-scroll]');
     this.docScroll = 0;
     this.scrollToRender = 0;
     this.current = 0;
@@ -378,10 +387,10 @@ class Scroll {
   }
 
   style() {
-    this.DOM.main.style.position = "fixed";
-    this.DOM.main.style.width = this.DOM.main.style.height = "100%";
+    this.DOM.main.style.position = 'fixed';
+    this.DOM.main.style.width = this.DOM.main.style.height = '100%';
     this.DOM.main.style.top = this.DOM.main.style.left = 0;
-    this.DOM.main.style.overflow = "hidden";
+    this.DOM.main.style.overflow = 'hidden';
   }
 
   getScroll() {
@@ -389,14 +398,12 @@ class Scroll {
     return this.docScroll;
   }
   initEvents() {
-
     window.onbeforeunload = function () {
       window.scrollTo(0, 0);
     };
     // on resize reset the body's height
-    window.addEventListener("resize", () => this.setSize());
-    window.addEventListener("scroll", this.getScroll.bind(this));
-
+    window.addEventListener('resize', () => this.setSize());
+    window.addEventListener('scroll', this.getScroll.bind(this));
   }
 
   setSize() {
@@ -404,31 +411,27 @@ class Scroll {
     document.body.style.height = `${this.DOM.scrollable.scrollHeight}px`;
   }
 
-
   setPosition() {
     // translates the scrollable element
     if (
-    Math.round(this.scrollToRender) !==
-    Math.round(this.current) ||
-    this.scrollToRender < 10)
-    {
-      this.DOM.scrollable.style.transform = `translate3d(0,${-1 *
-      this.scrollToRender}px,0)`;
+      Math.round(this.scrollToRender) !== Math.round(this.current) ||
+      this.scrollToRender < 10
+    ) {
+      this.DOM.scrollable.style.transform = `translate3d(0,${
+        -1 * this.scrollToRender
+      }px,0)`;
     }
-
   }
 
   render() {
-    this.speed = Math.min(Math.abs(this.current - this.scrollToRender), 200) / 200;
+    this.speed =
+      Math.min(Math.abs(this.current - this.scrollToRender), 200) / 200;
     this.speedTarget += (this.speed - this.speedTarget) * 0.2;
 
     this.current = this.getScroll();
-    this.scrollToRender = lerp(
-    this.scrollToRender,
-    this.current,
-    this.ease);
-
+    this.scrollToRender = lerp(this.scrollToRender, this.current, this.ease);
 
     // and translate the scrollable element
     this.setPosition();
-  }}
+  }
+}

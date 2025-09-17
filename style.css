@@ -1,0 +1,28 @@
+html,
+body {
+  height: 100%;
+}
+
+.wrapper {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+}
+
+.figure__img {
+  opacity: 0;
+  width: 100%;
+  display: block;
+  opacity: 0;
+  position: relative;
+  margin-bottom: 0.6em;
+}
+
+#threecontainer {
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+}

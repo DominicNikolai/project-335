@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Image Wave Hover</title>
+    <link
+      rel="stylesheet"
+      href="https://public.codepenassets.com/css/reset-2.0.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display&amp;display=swap"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <div class="wrapper">
+        <div data-scroll>
+          <figure class="figure">
+            <img
+              class="figure__img"
+              src="https://picsum.photos/id/555/600/900"
+              alt="A random image"
+              width="300"
+              height="450"
+              crossorigin="anonymous"
+            />
+
+          </figure>
+        </div>
+      </div>
+    </main>
+
+    <div id="threecontainer"></div>
+    <!-- partial -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r83/three.js"></script>
+    <script src="https://fariskassim.com/stage/rebel9/teaf/blob/v4/js/perlin.js"></script>
+    <script src="https://unpkg.co/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fontfaceobserver@2.3.0/fontfaceobserver.standalone.min.js"></script>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
